@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Room Login</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏠</text></svg>">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="login-body">
+  <div id="splashScreen" class="splash-screen">
+    <div class="splash-content">
+      <div class="splash-icon">🏠</div>
+      <h1>Smart Room Monitoring</h1>
+      <p>Loading secure access...</p>
+    </div>
+  </div>
+
+  <div class="login-topbar">
+    <button id="themeToggleLogin" class="btn btn-secondary btn-small">Toggle Theme</button>
+  </div>
+
+  <div class="login-page">
+    <section class="login-left-panel">
+      <div class="chip">IoT Simulation MVP</div>
+      <h1>Smart Room Monitoring Dashboard</h1>
+      <p class="login-intro">
+        A responsive IoT simulation web app for monitoring room conditions,
+        visualizing sensor trends, generating alerts, and automating smart devices.
+      </p>
+
+      <div class="feature-list">
+        <div class="feature-card">
+          <div class="feature-icon">🌡️</div>
+          <div>
+            <h3>Live Sensor Monitoring</h3>
+            <p>Track temperature, humidity, smoke level, and motion in real time.</p>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📈</div>
+          <div>
+            <h3>Mini Trend Charts</h3>
+            <p>View simple history charts for temperature and humidity updates.</p>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">⚙️</div>
+          <div>
+            <h3>Smart Automation</h3>
+            <p>Fan, light, and alarm respond automatically to simulated conditions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="login-right-panel">
+      <div class="login-card">
+        <p class="section-tag">Secure Access</p>
+        <h2>Login</h2>
+        <p class="login-subtext">Enter the demo credentials to access the dashboard.</p>
+
+        <form id="loginForm" class="login-form">
+          <div class="input-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" placeholder="Enter username" required />
+          </div>
+
+          <div class="input-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Enter password" required />
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">Login</button>
+          <p id="loginMessage" class="login-message"></p>
+        </form>
+
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const savedTheme = localStorage.getItem("iotTheme") || "dark";
+    document.documentElement.setAttribute("data-theme", savedTheme);
+
+    const themeToggleLogin = document.getElementById("themeToggleLogin");
+    themeToggleLogin.addEventListener("click", function () {
+      const currentTheme = document.documentElement.getAttribute("data-theme");
+      const newTheme = currentTheme === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", newTheme);
+      localStorage.setItem("iotTheme", newTheme);
+    });
+
+    const splashScreen = document.getElementById("splashScreen");
+    window.addEventListener("load", function () {
+      setTimeout(() => {
+        splashScreen.classList.add("hide");
+      }, 1200);
+    });
+
+    const loginForm = document.getElementById("loginForm");
+    const loginMessage = document.getElementById("loginMessage");
+
+    loginForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      if (username === "admin" && password === "1234") {
+        localStorage.setItem("iotUserLoggedIn", "true");
+        window.location.href = "index.html";
+      } else {
+        loginMessage.textContent = "Invalid username or password.";
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Room Monitoring Dashboard</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏠</text></svg>">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="splashScreen" class="splash-screen">
+    <div class="splash-content">
+      <div class="splash-icon">🏠</div>
+      <h1>Smart Room Monitoring</h1>
+      <p>Loading dashboard...</p>
+    </div>
+  </div>
+
+  <div class="dashboard-shell">
+    <aside class="sidebar">
+      <div class="brand-block">
+        <div class="brand-icon">🏠</div>
+        <div>
+          <p class="sidebar-mini">IoT MVP</p>
+          <h2>Smart Room</h2>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-link active">Dashboard</a>
+        <a href="#" class="nav-link">Sensors</a>
+        <a href="#" class="nav-link">Devices</a>
+        <a href="#" class="nav-link">Alerts</a>
+      </nav>
+
+      <div class="sidebar-panel">
+        <p class="section-tag">System Status</p>
+        <div class="live-status">
+          <span class="status-dot"></span>
+          <strong id="systemStatus">Online</strong>
+        </div>
+        <p class="muted-text">Simulation and automation are active.</p>
+      </div>
+
+      <div class="sidebar-actions">
+        <button id="themeToggleBtn" class="btn btn-secondary btn-full">Toggle Theme</button>
+        <button id="logoutBtn" class="btn btn-danger btn-full">Logout</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="hero-card">
+        <div>
+          <p class="section-tag">Smart Environment Monitoring</p>
+          <h1>Smart Room Monitoring Dashboard</h1>
+          <p class="hero-text">
+            A responsive IoT simulation dashboard for live room monitoring, alert detection,
+            and automated smart device control.
+          </p>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-card">
+            <span>Last Updated</span>
+            <strong id="lastUpdated">--</strong>
+          </div>
+          <div class="stat-card">
+            <span>Room Summary</span>
+            <strong id="roomSummary">Stable</strong>
+          </div>
+        </div>
+      </header>
+
+      <section class="content-layout">
+        <div class="main-panels">
+          <section class="panel-block">
+            <div class="panel-head">
+              <div>
+                <p class="section-tag">Live Data</p>
+                <h2>Sensor Readings</h2>
+              </div>
+            </div>
+
+            <div class="sensor-grid">
+              <article class="glass-card sensor-card">
+                <div class="sensor-header">
+                  <div>
+                    <p class="sensor-label">Temperature</p>
+                    <h3><span id="temperatureValue">0</span>°C</h3>
+                  </div>
+                  <div class="sensor-icon sensor-blue">🌡️</div>
+                </div>
+                <p id="temperatureStatus" class="sensor-pill safe">Normal</p>
+              </article>
+
+              <article class="glass-card sensor-card">
+                <div class="sensor-header">
+                  <div>
+                    <p class="sensor-label">Humidity</p>
+                    <h3><span id="humidityValue">0</span>%</h3>
+                  </div>
+                  <div class="sensor-icon sensor-cyan">💧</div>
+                </div>
+                <p id="humidityStatus" class="sensor-pill safe">Normal</p>
+              </article>
+
+              <article class="glass-card sensor-card">
+                <div class="sensor-header">
+                  <div>
+                    <p class="sensor-label">Smoke Level</p>
+                    <h3><span id="smokeValue">0</span>%</h3>
+                  </div>
+                  <div class="sensor-icon sensor-orange">🔥</div>
+                </div>
+                <p id="smokeStatus" class="sensor-pill safe">Safe</p>
+              </article>
+
+              <article class="glass-card sensor-card">
+                <div class="sensor-header">
+                  <div>
+                    <p class="sensor-label">Motion</p>
+                    <h3 id="motionValue">Not Detected</h3>
+                  </div>
+                  <div class="sensor-icon sensor-purple">🚶</div>
+                </div>
+                <p id="motionStatus" class="sensor-pill safe">No movement</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="panel-block">
+            <div class="panel-head">
+              <div>
+                <p class="section-tag">Trend Monitoring</p>
+                <h2>Mini History Charts</h2>
+              </div>
+            </div>
+
+            <div class="chart-grid">
+              <article class="glass-card chart-card">
+                <div class="chart-head">
+                  <div>
+                    <p class="chart-label">Temperature History</p>
+                    <h3>Recent Updates</h3>
+                  </div>
+                  <span class="chart-badge">Live</span>
+                </div>
+                <canvas id="tempChart" width="600" height="220"></canvas>
+              </article>
+
+              <article class="glass-card chart-card">
+                <div class="chart-head">
+                  <div>
+                    <p class="chart-label">Humidity History</p>
+                    <h3>Recent Updates</h3>
+                  </div>
+                  <span class="chart-badge">Live</span>
+                </div>
+                <canvas id="humidityChart" width="600" height="220"></canvas>
+              </article>
+            </div>
+          </section>
+
+          <section class="panel-block">
+            <div class="panel-head">
+              <div>
+                <p class="section-tag">Automation</p>
+                <h2>Device Controls</h2>
+              </div>
+            </div>
+
+            <div class="device-grid">
+              <article class="glass-card device-card">
+                <div class="device-header">
+                  <div>
+                    <p class="device-label">Fan</p>
+                    <h3 id="fanState">OFF</h3>
+                  </div>
+                  <div id="fanIndicator" class="device-indicator off">🌀</div>
+                </div>
+                <button id="toggleFanBtn" class="btn btn-secondary">Toggle Fan</button>
+              </article>
+
+              <article class="glass-card device-card">
+                <div class="device-header">
+                  <div>
+                    <p class="device-label">Light</p>
+                    <h3 id="lightState">OFF</h3>
+                  </div>
+                  <div id="lightIndicator" class="device-indicator off">💡</div>
+                </div>
+                <button id="toggleLightBtn" class="btn btn-secondary">Toggle Light</button>
+              </article>
+
+              <article class="glass-card device-card">
+                <div class="device-header">
+                  <div>
+                    <p class="device-label">Alarm</p>
+                    <h3 id="alarmState">OFF</h3>
+                  </div>
+                  <div id="alarmIndicator" class="device-indicator off">🚨</div>
+                </div>
+                <button id="toggleAlarmBtn" class="btn btn-secondary">Toggle Alarm</button>
+              </article>
+            </div>
+          </section>
+        </div>
+
+        <aside class="side-panels">
+          <section class="glass-card side-card">
+            <div class="side-head">
+              <div>
+                <p class="section-tag">Monitoring</p>
+                <h2>Active Alerts</h2>
+              </div>
+              <div class="alert-actions">
+                <button id="clearAlertsBtn" class="btn btn-secondary btn-small">Clear</button>
+                <button id="exportAlertsBtn" class="btn btn-secondary btn-small">Export</button>
+              </div>
+            </div>
+            <ul id="alertsList" class="alerts-list">
+              <li class="empty-alert">No active alerts</li>
+            </ul>
+          </section>
+
+          <section class="glass-card side-card">
+            <p class="section-tag">Thresholds</p>
+            <h2>System Rules</h2>
+
+            <div class="info-row">
+              <span>High Temperature</span>
+              <strong>> 30°C</strong>
+            </div>
+            <div class="info-row">
+              <span>Low Humidity</span>
+              <strong>< 35%</strong>
+            </div>
+            <div class="info-row">
+              <span>Danger Smoke Level</span>
+              <strong>> 70%</strong>
+            </div>
+            <div class="info-row">
+              <span>Motion Trigger</span>
+              <strong>Detected</strong>
+            </div>
+          </section>
+
+          <section class="glass-card side-card">
+            <p class="section-tag">Overview</p>
+            <h2>System Summary</h2>
+
+            <div class="info-row">
+              <span>Connected Sensors</span>
+              <strong>4</strong>
+            </div>
+            <div class="info-row">
+              <span>Automation Mode</span>
+              <strong>Active</strong>
+            </div>
+            <div class="info-row">
+              <span>Project Type</span>
+              <strong>Simulation MVP</strong>
+            </div>
+          </section>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
